@@ -34,6 +34,29 @@
         "name": "bloodyburger",
         "url": "https://github.com/bloodyburger"
       }
+    },
+    {
+      "name": "ad-prompt-architect",
+      "source": "ad-prompt-architect",
+      "description": "Builds image-generation prompts for advertising. Sets the aspect ratio from the placement, reserves negative space for copy overlay, tunes stylization to how literal the render must be, and flags the trademark, likeness, and ad-policy constraints that apply to paid work. Midjourney first, with syntax for DALL-E, Stable Diffusion, Flux, and Ideogram.",
+      "version": "1.0.0",
+      "category": "creative",
+      "tags": [
+        "midjourney",
+        "image-generation",
+        "prompt-engineering",
+        "advertising",
+        "ad-creative",
+        "product-photography",
+        "mockup",
+        "dalle",
+        "stable-diffusion",
+        "flux"
+      ],
+      "author": {
+        "name": "bloodyburger",
+        "url": "https://github.com/bloodyburger"
+      }
     }
   ]
 }
