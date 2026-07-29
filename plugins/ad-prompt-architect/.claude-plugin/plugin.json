@@ -1,0 +1,27 @@
+{
+  "name": "ad-prompt-architect",
+  "displayName": "Ad Prompt Architect",
+  "version": "1.0.0",
+  "description": "Builds image-generation prompts for advertising creative, with the correct aspect ratio per placement, deliberate negative space for copy overlay, and the commercial constraints that apply to paid ads.",
+  "author": {
+    "name": "bloodyburger",
+    "url": "https://github.com/bloodyburger"
+  },
+  "homepage": "https://github.com/bloodyburger/skillsmith/tree/main/plugins/ad-prompt-architect",
+  "repository": "https://github.com/bloodyburger/skillsmith",
+  "license": "MIT",
+  "keywords": [
+    "midjourney",
+    "image-generation",
+    "prompt-engineering",
+    "advertising",
+    "ad-creative",
+    "product-photography",
+    "mockup",
+    "aspect-ratio",
+    "dalle",
+    "stable-diffusion",
+    "flux",
+    "ideogram"
+  ]
+}

@@ -11,6 +11,7 @@ Works with **claude.ai** (ZIP upload), **Claude Code** (plugin marketplace), and
 | Skill | What it does | Source |
 |---|---|---|
 | **frontend-dev** | Builds UI components to contract with all 7 states (default, hover, focus, active, disabled, error, loading), WCAG AA accessibility, OWASP security patterns, and test scaffolds. Brad Frost, Kent C. Dodds, Heydon Pickering, and Addy Osmani across 7 reference files. It implements, it does not design. | [`plugins/frontend-dev`](plugins/frontend-dev/skills/frontend-dev/SKILL.md) |
+| **ad-prompt-architect** | Writes image-generation prompts for advertising. Sets the aspect ratio from the placement, reserves negative space for the headline, tunes stylization to how literal the render must be, and flags the trademark and likeness constraints that apply to paid work. Midjourney first, with syntax for DALL-E, Stable Diffusion, Flux, and Ideogram. | [`plugins/ad-prompt-architect`](plugins/ad-prompt-architect/skills/ad-prompt-architect/SKILL.md) |
 
 ## Install
 
@@ -29,6 +30,7 @@ The ZIPs on the releases page are built from this repo by CI on every tag, so th
 ```
 /plugin marketplace add bloodyburger/skillsmith
 /plugin install frontend-dev@skillsmith
+/plugin install ad-prompt-architect@skillsmith
 /reload-plugins
 ```
 
@@ -74,6 +76,28 @@ What it enforces on every component: all 7 states (default, hover, focus, active
 
 It does not make design decisions. Ask it to pick your colors and it will ask you to decide first.
 
+## Using ad-prompt-architect
+
+Give it a product and where the ad runs:
+
+```
+/compose Hero image for a matte black insulated water bottle. Claim is keeps cold 24 hours. Running as an Instagram feed ad, headline sits along the top.
+```
+
+It fills an eight-slot grammar (subject, detail, setting, composition and copy space, lighting, lens and angle, finish, parameters), then returns the prompt as one copyable line, a table showing what each slot is doing so you can change one variable at a time, and two variants that differ by exactly one thing.
+
+| Command | Mode |
+|---|---|
+| `/brief` | Six-question intake when you have a product and no plan |
+| `/compose` | Write the prompt (default) |
+| `/adapt` | Re-target one approved concept across other placements |
+| `/critique` | Diagnose a prompt that is not working, or a render that came out wrong |
+| `/params` | Explain the parameters for a given model |
+
+The reference files cover platform aspect ratios and story safe zones, a lighting and lens vocabulary that changes the output predictably, Midjourney parameters with translation to other models, ten documented failure modes with fixes, and the trademark, likeness, and category rules that apply once an image is a paid ad.
+
+It will refuse to promise that a tagline renders correctly, because no current model can promise that. It tells you to generate the plate empty and set the type in a real design tool.
+
 ## Repository layout
 
 ```
@@ -103,6 +127,10 @@ python3 scripts/validate.py && ./scripts/build-zips.sh
 ## Attribution
 
 The patterns these skills apply belong to their originators, among them Brad Frost (Atomic Design), Kent C. Dodds (Testing Trophy), Heydon Pickering (inclusive components), Addy Osmani (rendering patterns), Luke Wroblewski (Mobile First), the W3C Web Accessibility Initiative (WCAG), and OWASP. The skills teach Claude to apply and cite that published work. They do not reproduce it.
+
+`ad-prompt-architect` is original to this repository.
+
+Nothing in `COMMERCIAL-SAFETY.md` is legal advice. It is a briefing checklist, and it does not replace review by whoever clears your advertising. Platform ad specs and generator terms of service both change often, so verify current values before a campaign ships.
 
 ## License
 
