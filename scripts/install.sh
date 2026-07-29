@@ -2,7 +2,7 @@
 #
 # Install a Skillsmith skill into ~/.claude/skills/ for Claude Code.
 #
-#   curl -fsSL https://raw.githubusercontent.com/bloodyburger/skillsmith/main/scripts/install.sh | bash -s -- market-researcher
+#   curl -fsSL https://raw.githubusercontent.com/bloodyburger/skillsmith/main/scripts/install.sh | bash -s -- frontend-dev
 #
 # Needs only curl and tar. No git clone, no jq, no Python.
 # For claude.ai (web) install the ZIP from the Releases page instead; the web
