@@ -1,0 +1,56 @@
+name: Release
+
+# Tagging is the only thing that publishes a download. The ZIPs are built from
+# the tagged source every time, so a release can never drift from the repo.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (e.g. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Validate skills and manifests
+        run: python3 scripts/validate.py
+
+      - name: Build ZIPs
+        run: ./scripts/build-zips.sh
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          {
+            echo "Upload a \`.zip\` below to claude.ai (Settings -> Capabilities -> Skills -> Add -> Upload a skill). Do not unzip it first."
+            echo
+            echo "For Claude Code, install from the marketplace instead:"
+            echo
+            echo '```'
+            echo "/plugin marketplace add ${{ github.repository }}"
+            echo "/plugin install market-researcher@skillsmith"
+            echo '```'
+            echo
+            echo "### Skills in this release"
+            echo
+            for zip in dist/*.zip; do
+              echo "- \`$(basename "$zip")\`"
+            done
+          } > notes.md
+
+          gh release create "$TAG" dist/*.zip \
+            --title "$TAG" \
+            --notes-file notes.md \
+            --repo "${{ github.repository }}"

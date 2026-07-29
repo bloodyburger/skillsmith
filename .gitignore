@@ -1,0 +1,11 @@
+# Build output, produced by scripts/build-zips.sh and attached to releases
+dist/
+
+# macOS metadata, which breaks claude.ai ZIP validation if it ever gets packaged
+.DS_Store
+__MACOSX/
+
+# Editor and local scratch
+.idea/
+.vscode/
+*.swp

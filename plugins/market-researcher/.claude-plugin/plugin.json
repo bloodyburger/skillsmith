@@ -1,0 +1,30 @@
+{
+  "name": "market-researcher",
+  "displayName": "Market Researcher",
+  "version": "1.0.0",
+  "description": "Sizes markets with sourced data, profiles competitors with Porter and Dunford, validates PMF with Christensen's JTBD, and builds VS/comparison pages that differentiate on strengths.",
+  "author": {
+    "name": "bloodyburger",
+    "url": "https://github.com/bloodyburger"
+  },
+  "homepage": "https://github.com/bloodyburger/skillsmith/tree/main/plugins/market-researcher",
+  "repository": "https://github.com/bloodyburger/skillsmith",
+  "license": "MIT",
+  "keywords": [
+    "market-research",
+    "competitive-analysis",
+    "market-sizing",
+    "tam",
+    "sam",
+    "som",
+    "positioning",
+    "jtbd",
+    "product-market-fit",
+    "porter",
+    "five-forces",
+    "swot",
+    "pestel",
+    "battlecard",
+    "vs-page"
+  ]
+}
