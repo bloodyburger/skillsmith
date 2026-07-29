@@ -10,7 +10,7 @@ Works with **claude.ai** (ZIP upload), **Claude Code** (plugin marketplace), and
 
 | Skill | What it does | Source |
 |---|---|---|
-| **market-researcher** | Sizes markets with sourced data, profiles competitors with Porter and Dunford, validates product-market fit with Christensen's JTBD, and builds VS/comparison pages that differentiate on strengths. 47 frameworks across 7 reference files. Every number carries a source tag. | [`plugins/market-researcher`](plugins/market-researcher/skills/market-researcher/SKILL.md) |
+| **frontend-dev** | Builds UI components to contract with all 7 states (default, hover, focus, active, disabled, error, loading), WCAG AA accessibility, OWASP security patterns, and test scaffolds. Brad Frost, Kent C. Dodds, Heydon Pickering, and Addy Osmani across 7 reference files. It implements, it does not design. | [`plugins/frontend-dev`](plugins/frontend-dev/skills/frontend-dev/SKILL.md) |
 
 ## Install
 
@@ -28,7 +28,7 @@ The ZIPs on the releases page are built from this repo by CI on every tag, so th
 
 ```
 /plugin marketplace add bloodyburger/skillsmith
-/plugin install market-researcher@skillsmith
+/plugin install frontend-dev@skillsmith
 /reload-plugins
 ```
 
@@ -39,7 +39,7 @@ Update later with `/plugin marketplace update skillsmith`.
 Copies a skill straight into `~/.claude/skills/`. Needs only `curl` and `tar`.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bloodyburger/skillsmith/main/scripts/install.sh | bash -s -- market-researcher
+curl -fsSL https://raw.githubusercontent.com/bloodyburger/skillsmith/main/scripts/install.sh | bash -s -- frontend-dev
 ```
 
 Run it with no arguments to list what is available, or pass `--all` to install everything. An existing skill of the same name is moved to a timestamped backup rather than overwritten.
@@ -48,40 +48,42 @@ Run it with no arguments to list what is available, or pass `--all` to install e
 
 ```bash
 git clone https://github.com/bloodyburger/skillsmith.git
-cp -R skillsmith/plugins/market-researcher/skills/market-researcher ~/.claude/skills/
+cp -R skillsmith/plugins/frontend-dev/skills/frontend-dev ~/.claude/skills/
 ```
 
-## Using market-researcher
+## Using frontend-dev
 
-Once installed, Claude picks the skill up on its own when a request involves market sizing, competitors, positioning, or comparison pages. You can also call a mode directly:
+Once installed, Claude picks the skill up on its own when a request involves building a component, implementing a spec, or auditing frontend code. Give it a component and design tokens and it builds:
 
 ```
-/scout Build competitive battlecards for [YOUR PRODUCT] against [COMPETITOR 1], [COMPETITOR 2], and [COMPETITOR 3]. Focus on [PRICING / FEATURES / GTM STRATEGY]. Output for [SALES TEAM / INVESTOR DECK / INTERNAL STRATEGY]. [for: sales]
+Build a notification toast in React + Tailwind. Tokens: primary #2563EB, success #16A34A, error #DC2626, warning #F59E0B, text #111827, gray #6B7280. Four variants, auto-dismiss after 5s, manual close, stacks when multiple fire. WCAG AA. Mobile first. Include tests.
 ```
 
 | Command | Mode |
 |---|---|
-| `/express` | Fast execution, auto-selected framework, minimal questions |
-| `/guided` | Structured intake with a framework recommendation (default) |
-| `/deep` | Full diagnostic across multiple reference files |
-| `/analyst` | Market sizing, PESTEL, SWOT, Five Forces |
-| `/scout` | Competitor profiles and battlecards |
-| `/strategist` | Positioning, JTBD, product-market fit |
-| `/architect` | VS and comparison page briefs |
+| `/express` | Fast execution, auto-selected patterns, minimal questions |
+| `/guided` | Spec validation before building (default) |
+| `/deep` | Multi-reference build with framework annotations and a full test suite |
+| `/validate` | Run the Contract Validator against a spec without building |
+| `/build` | Skip to the Component Builder, assumes the contract is settled |
+| `/audit` | Score existing code on state coverage, accessibility, and security |
 
-Add `[use: framework name]` to force a framework, and `[for: executive / technical / sales]` to set depth and format.
+Add `[use: framework name]` to force a specific pattern.
+
+What it enforces on every component: all 7 states (default, hover, focus, active, disabled, error, loading), WCAG AA contrast and focus and keyboard and touch targets, OWASP patterns wherever the component touches user input or auth, design tokens rather than hardcoded values, mobile-first breakpoint order, and a test scaffold. Anything the spec leaves undefined gets flagged and confirmed, never silently invented.
+
+It does not make design decisions. Ask it to pick your colors and it will ask you to decide first.
 
 ## Repository layout
 
 ```
 .claude-plugin/marketplace.json     Catalog Claude Code reads
 plugins/
-  market-researcher/
+  frontend-dev/
     .claude-plugin/plugin.json      Plugin manifest
-    skills/market-researcher/       The skill itself, single source of truth
+    skills/frontend-dev/            The skill itself, single source of truth
       SKILL.md
       references/                   Framework reference files
-      assets/                       Output templates
 scripts/
   validate.py                       Manifest and frontmatter checks
   build-zips.sh                     Packages each skill for claude.ai upload
@@ -100,7 +102,7 @@ python3 scripts/validate.py && ./scripts/build-zips.sh
 
 ## Attribution
 
-The frameworks these skills apply belong to their originators, among them Michael E. Porter, Al Ries and Jack Trout, April Dunford, Clayton Christensen, Sean Ellis, Rahul Vohra, and Bruce Henderson at BCG. The skills teach Claude to apply and cite that published work. They do not reproduce it.
+The patterns these skills apply belong to their originators, among them Brad Frost (Atomic Design), Kent C. Dodds (Testing Trophy), Heydon Pickering (inclusive components), Addy Osmani (rendering patterns), Luke Wroblewski (Mobile First), the W3C Web Accessibility Initiative (WCAG), and OWASP. The skills teach Claude to apply and cite that published work. They do not reproduce it.
 
 ## License
 

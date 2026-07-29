@@ -8,24 +8,27 @@
   "metadata": {
     "pluginRoot": "./plugins"
   },
+  "renames": {
+    "market-researcher": null
+  },
   "plugins": [
     {
-      "name": "market-researcher",
-      "source": "market-researcher",
-      "description": "Sizes markets with sourced data, profiles competitors with Porter and Dunford, validates PMF with Christensen's JTBD, and builds VS/comparison pages. Every number gets tagged, every framework gets filled, and every analysis ends with a decision.",
+      "name": "frontend-dev",
+      "source": "frontend-dev",
+      "description": "Spec-strict frontend developer that builds to contract. Enforces 7 mandatory component states, WCAG AA accessibility, and OWASP security on every component, then audits its own output with a Fidelity Score. It implements, it does not design.",
       "version": "1.0.0",
-      "category": "research",
+      "category": "development",
       "tags": [
-        "market-research",
-        "competitive-analysis",
-        "tam-sam-som",
-        "positioning",
-        "jtbd",
-        "porter",
-        "swot",
-        "pestel",
-        "battlecard",
-        "vs-page"
+        "frontend",
+        "react",
+        "vue",
+        "component-states",
+        "accessibility",
+        "wcag",
+        "a11y",
+        "owasp",
+        "atomic-design",
+        "testing"
       ],
       "author": {
         "name": "bloodyburger",

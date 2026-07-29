@@ -1,0 +1,27 @@
+{
+  "name": "frontend-dev",
+  "displayName": "Frontend Developer",
+  "version": "1.0.0",
+  "description": "Spec-strict frontend developer that builds to contract, enforcing 7 mandatory component states, WCAG AA accessibility, and OWASP security on every component it ships.",
+  "author": {
+    "name": "bloodyburger",
+    "url": "https://github.com/bloodyburger"
+  },
+  "homepage": "https://github.com/bloodyburger/skillsmith/tree/main/plugins/frontend-dev",
+  "repository": "https://github.com/bloodyburger/skillsmith",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "react",
+    "vue",
+    "component-states",
+    "accessibility",
+    "wcag",
+    "a11y",
+    "owasp",
+    "atomic-design",
+    "testing-trophy",
+    "mobile-first",
+    "code-review"
+  ]
+}

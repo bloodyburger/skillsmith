@@ -40,7 +40,7 @@ jobs:
             echo
             echo '```'
             echo "/plugin marketplace add ${{ github.repository }}"
-            echo "/plugin install market-researcher@skillsmith"
+            echo "/plugin install frontend-dev@skillsmith"
             echo '```'
             echo
             echo "### Skills in this release"
